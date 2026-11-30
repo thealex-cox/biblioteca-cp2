@@ -23,7 +23,7 @@ def crear_app():
     def prestar(n):
         if n >= len(libros):
             abort(404)
-        if libros[n]["prestado"]:
+        if False:
             abort(409, "El libro ya está prestado")
         libros[n]["prestado"] = True
         return redirect("/")
