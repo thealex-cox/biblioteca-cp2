@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><title>Reporte</title>
+<style>body{font-family:Arial,sans-serif;max-width:700px;margin:30px auto;padding:0 15px}</style></head>
+<body>
+<h1>Reporte</h1>
+<p>Libros: {{ total }}</p>
+<p>Prestados: {{ prestados }}</p>
+<p>Disponibles: {{ total - prestados }}</p>
+{% if 'exportacion' in opciones %}<p><a href="/exportar">Exportar CSV</a></p>{% endif %}
+<p><a href="/">Volver</a></p>
+</body>
+</html>

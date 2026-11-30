@@ -1,0 +1,7 @@
+{
+  "libros": {"obligatoria": true, "requiere": []},
+  "prestamos": {"obligatoria": true, "requiere": ["libros"]},
+  "busqueda": {"obligatoria": false, "requiere": ["libros"]},
+  "reportes": {"obligatoria": false, "requiere": ["prestamos"]},
+  "exportacion": {"obligatoria": false, "requiere": ["reportes"]}
+}
