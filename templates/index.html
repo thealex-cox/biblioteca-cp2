@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biblioteca</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:700px;margin:30px auto;padding:0 15px}
+table{width:100%;border-collapse:collapse;margin-top:15px}
+td,th{border:1px solid #ccc;padding:8px;text-align:left}
+form{display:inline}
+</style>
+</head>
+<body>
+<h1>Biblioteca {{ variante }}</h1>
+<form method="post" action="/libros"><input name="titulo" placeholder="Título" required> <button>Agregar</button></form>
+{% if 'busqueda' in opciones %}<form action="/"><input name="q" placeholder="Buscar" value="{{ q }}"> <button>Buscar</button></form>{% endif %}
+{% if 'reportes' in opciones %}<p><a href="/reportes">Ver reporte</a></p>{% endif %}
+<table><tr><th>Libro</th><th>Estado</th><th>Acción</th></tr>
+{% for n, libro in libros %}
+<tr><td>{{ libro.titulo }}</td><td>{{ 'Prestado' if libro.prestado else 'Disponible' }}</td>
+<td><form method="post" action="/{{ 'devolver' if libro.prestado else 'prestar' }}/{{ n }}"><button>{{ 'Devolver' if libro.prestado else 'Prestar' }}</button></form></td></tr>
+{% endfor %}
+</table>
+</body>
+</html>
