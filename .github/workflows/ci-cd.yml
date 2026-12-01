@@ -19,6 +19,8 @@ jobs:
           python-version: "3.13"
       - name: Instalar dependencias
         run: pip install -r requirements.txt
+      - name: Validar variantes
+        run: python variantes.py
       - name: Ejecutar pruebas
         run: pytest -v --junitxml=resultados.xml
       - name: Guardar resultado
@@ -31,13 +33,31 @@ jobs:
   construir:
     needs: pruebas
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        variante: [basica, premium]
     steps:
       - uses: actions/checkout@v7
       - name: Empaquetar
         run: |
           mkdir dist
-          zip -r dist/biblioteca.zip app.py templates requirements.txt VERSION
+          echo "${{ matrix.variante }}" > VARIANTE
+          zip -r dist/biblioteca-${{ matrix.variante }}.zip app.py variantes.py config templates requirements.txt VERSION VARIANTE
       - uses: actions/upload-artifact@v7
         with:
-          name: biblioteca
+          name: biblioteca-${{ matrix.variante }}
           path: dist
+
+  desplegar:
+    needs: [pruebas, construir]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Desplegar Básica
+        env:
+          HOOK: ${{ secrets.RENDER_HOOK_BASICA }}
+        run: curl -fsS -X POST "${HOOK}&ref=${GITHUB_SHA}"
+      - name: Desplegar Premium
+        env:
+          HOOK: ${{ secrets.RENDER_HOOK_PREMIUM }}
+        run: curl -fsS -X POST "${HOOK}&ref=${GITHUB_SHA}"
